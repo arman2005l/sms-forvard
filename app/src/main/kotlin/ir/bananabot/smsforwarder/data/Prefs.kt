@@ -1,0 +1,6 @@
+package ir.bananabot.smsforwarder.data
+import android.content.Context
+class Prefs private constructor(c:Context) { private val sp=c.getSharedPreferences("settings",Context.MODE_PRIVATE)
+ var url:String get()=sp.getString("url","")!!;set(v){sp.edit().putString("url",v).apply()}; var port:String get()=sp.getString("port","8100")!!;set(v){sp.edit().putString("port",v).apply()}; var secret:String get()=sp.getString("secret","")!!;set(v){sp.edit().putString("secret",v).apply()};var senders:String get()=sp.getString("senders","")!!;set(v){sp.edit().putString("senders",v).apply()};var enabled:Boolean get()=sp.getBoolean("enabled",false);set(v){sp.edit().putBoolean("enabled",v).apply()};var https:Boolean get()=sp.getBoolean("https",true);set(v){sp.edit().putBoolean("https",v).apply()};var firstRunDone:Boolean get()=sp.getBoolean("first",false);set(v){sp.edit().putBoolean("first",v).apply()};var status:String get()=sp.getString("status","آماده")!!;set(v){sp.edit().putString("status",v).putLong("time",System.currentTimeMillis()).apply()};val statusTime get()=sp.getLong("time",0L)
+ companion object { @Volatile private var instance:Prefs?=null; fun get(c:Context)=instance?: synchronized(this){instance?:Prefs(c.applicationContext).also{instance=it}} }
+}
